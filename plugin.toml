@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openvsx-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open VSX extension versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openvsx-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openvsx.version/list",
+  "openvsx.version/get",
+  "openvsx.version/schema",
+  "health/check",
+]
+subject_kinds = ["openvsx.version"]
+
+[[env]]
+key = "OPENVSX_EXTENSION"
+description = "Open VSX extension, shaped as namespace/extension or namespace.extension."
+required = true
+
+[[env]]
+key = "OPENVSX_API_URL"
+description = "Optional Open VSX API base URL. Defaults to https://open-vsx.org/api."
+required = false
+
+[[env]]
+key = "OPENVSX_TARGET_PLATFORM"
+description = "Optional Open VSX target platform filter such as universal, linux-x64, darwin-arm64, or web."
+required = false
+
+[[env]]
+key = "OPENVSX_VERSION"
+description = "Optional local extension version filter."
+required = false
+
+[[env]]
+key = "OPENVSX_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
